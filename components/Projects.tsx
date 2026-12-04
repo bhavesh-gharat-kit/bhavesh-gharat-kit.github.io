@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { projects } from "@/lib/data";
 
 const cats = ["All", "Featured", "Security", "Full-Stack", "Tools", "IoT", "Websites"] as const;
@@ -27,9 +28,10 @@ export default function Projects() {
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{p.desc}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
             <div className="mt-4 flex items-center gap-4 text-sm">
-              {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Live site ↗</a>}
-              {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GitHub ↗</a>}
-              {p.note && <span className="text-xs text-slate-500">{p.note}</span>}
+              {p.slug && <Link href={`/projects/${p.slug}/`} className="font-medium text-accent hover:underline">Read case study →</Link>}
+              {!p.slug && p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Live site ↗</a>}
+              {!p.slug && p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GitHub ↗</a>}
+              {!p.slug && p.note && <span className="text-xs text-slate-500">{p.note}</span>}
             </div>
           </article>
         ))}

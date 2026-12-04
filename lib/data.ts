@@ -79,11 +79,12 @@ export type Project = {
   repo?: string;
   note?: string;
   featured?: boolean;
+  slug?: string;
 };
 
 export const projects: Project[] = [
-  { name: "BGV Software", desc: "End-to-end system for a background verification agency.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", live: "https://bgv-software.vercel.app", note: "Client project", featured: true },
-  { name: "OptiSMV", desc: "Garment production tracking, planning and management software.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", note: "Client project (private)", featured: true },
+  { name: "BGV Software", slug: "bgv-software", desc: "End-to-end system for a background verification agency.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", live: "https://bgv-software.vercel.app", note: "Client project", featured: true },
+  { name: "OptiSMV", slug: "optismv", desc: "Garment production tracking, planning and management software.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", note: "Client project (private)", featured: true },
   { name: "Razorpay Recover", desc: "AI-assisted revenue recovery agent. Detects at-risk payments, finds the cause and runs a bounded, auditable recovery flow using real Razorpay Payment Links.", tags: ["TypeScript", "Razorpay", "AI"], cat: "Security", repo: "https://github.com/bhavesh-gharat-kit/razorpay-recover", note: "Razorpay AI Buildathon", featured: true },
   { name: "KaalSiddhant", desc: "Vedic astrology portal: Panchang, Kundali, Guna Milan, Dasha and Dosha analysis, with a 3D solar-system view.", tags: ["Next.js", "Docker", "Compute service"], cat: "Full-Stack", live: "https://kaalsiddhant.com", featured: true },
   { name: "CalcVerseHub", desc: "Online calculator and utility platform.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", live: "https://calcversehub.com", note: "Client project", featured: true },

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-const links = [["About", "#about"], ["Experience", "#experience"], ["Case study", "#case-study"], ["Projects", "#projects"], ["Skills", "#skills"], ["Credentials", "#credentials"], ["Contact", "#contact"]];
+const links = [["About", "/#about"], ["Experience", "/#experience"], ["Incident", "/#case-study"], ["Projects", "/#projects"], ["Skills", "/#skills"], ["Credentials", "/#credentials"], ["Contact", "/#contact"]];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
