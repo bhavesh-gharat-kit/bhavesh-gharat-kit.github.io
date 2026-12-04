@@ -1,3 +1,5 @@
+import { moreCaseStudies } from "./caseStudiesMore";
+
 export type Role = { name: string; tag: string; icon: string; can: string[] };
 export type Step = { actor: string; icon: string; title: string; desc: string };
 export type Flow = { title: string; intro: string; steps: Step[] };
@@ -28,7 +30,7 @@ export type CaseStudy = {
   privateNote?: string;
 };
 
-export const caseStudies: CaseStudy[] = [
+const baseCaseStudies: CaseStudy[] = [
   // ---------------------------------------------------------------- BGV
   {
     slug: "bgv-software",
@@ -268,5 +270,7 @@ export const caseStudies: CaseStudy[] = [
     privateNote: "Built for a client and not publicly accessible. The source code is private, so this page explains the design instead.",
   },
 ];
+
+export const caseStudies: CaseStudy[] = [...baseCaseStudies, ...moreCaseStudies];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
