@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { @apply bg-bg text-slate-300 antialiased; }
+::selection { background: #2dd4bf33; }
+.card { @apply rounded-xl border border-line bg-panel; }
+.chip { @apply rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-xs text-slate-400; }
+.h2 { @apply font-mono text-sm uppercase tracking-widest text-accent; }
+.h3 { @apply mt-2 text-2xl font-semibold text-white sm:text-3xl; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
