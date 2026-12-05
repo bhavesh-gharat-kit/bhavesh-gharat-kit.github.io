@@ -84,7 +84,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { name: "Security Log Triage Agent", slug: "security-log-triage-agent", badge: "In development", desc: "A LangGraph agent that runs on a Linux server, analyses logs for suspicious activity, emails alerts, warns when CPU or RAM passes 90%, and sends weekly or monthly summaries.", tags: ["Python", "LangGraph", "LLM"], cat: "Security", note: "Personal project", featured: true },
+  { name: "Security Log Triage Agent", slug: "security-log-triage-agent", badge: "In development", desc: "A LangGraph agent that runs on a Linux server as a systemd service, checks the auth log, syslog and running processes, emails alerts, warns when CPU or RAM passes 90%, and sends weekly or monthly summaries.", tags: ["Python", "LangGraph", "OpenAI"], cat: "Security", note: "Personal project", featured: true },
   { name: "Society Management System", slug: "society-management", desc: "Member portal and admin panel for a co-operative premises society: maintenance billing, online payments, fines, accounts and 13 reports.", tags: ["PHP", "MySQL", "Razorpay"], cat: "Full-Stack", note: "Production app", featured: true },
   { name: "Billing & Ledger System", slug: "billing-ledger", desc: "Sales and purchase billing with customer and supplier ledgers, outstanding reports and WhatsApp bill sharing.", tags: ["PHP", "MySQL", "Tailwind"], cat: "Full-Stack", note: "Client project", featured: true },
   { name: "BGV Software", slug: "bgv-software", desc: "End-to-end system for a background verification agency.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", live: "https://bgv-software.vercel.app", note: "Client project", featured: true },
