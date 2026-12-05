@@ -23,7 +23,7 @@ export default function Projects() {
           <article key={p.name} className="card flex flex-col p-5 transition hover:border-accent/50">
             <div className="flex items-start justify-between gap-2">
               <h4 className="font-semibold text-white">{p.name}</h4>
-              <span className="chip shrink-0">{p.cat}</span>
+              <div className="flex shrink-0 flex-col items-end gap-1"><span className="chip">{p.cat}</span>{p.badge && <span className="chip border-warn/40 text-warn">{p.badge}</span>}</div>
             </div>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{p.desc}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>

@@ -80,9 +80,11 @@ export type Project = {
   note?: string;
   featured?: boolean;
   slug?: string;
+  badge?: string;
 };
 
 export const projects: Project[] = [
+  { name: "Security Log Triage Agent", slug: "security-log-triage-agent", badge: "In development", desc: "A LangGraph agent that runs on a Linux server, analyses logs for suspicious activity, emails alerts, warns when CPU or RAM passes 90%, and sends weekly or monthly summaries.", tags: ["Python", "LangGraph", "LLM"], cat: "Security", note: "Personal project", featured: true },
   { name: "Society Management System", slug: "society-management", desc: "Member portal and admin panel for a co-operative premises society: maintenance billing, online payments, fines, accounts and 13 reports.", tags: ["PHP", "MySQL", "Razorpay"], cat: "Full-Stack", note: "Production app", featured: true },
   { name: "Billing & Ledger System", slug: "billing-ledger", desc: "Sales and purchase billing with customer and supplier ledgers, outstanding reports and WhatsApp bill sharing.", tags: ["PHP", "MySQL", "Tailwind"], cat: "Full-Stack", note: "Client project", featured: true },
   { name: "BGV Software", slug: "bgv-software", desc: "End-to-end system for a background verification agency.", tags: ["Next.js", "TypeScript"], cat: "Full-Stack", live: "https://bgv-software.vercel.app", note: "Client project", featured: true },
@@ -109,6 +111,7 @@ export const skills = [
   { group: "Servers & DevOps", items: ["Ubuntu VPS", "Nginx", "Docker", "Git & GitHub", "Vercel", "Bash"] },
   { group: "Frontend", items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "HTML5", "CSS3"] },
   { group: "Backend & Data", items: ["Node.js", "Express", "PHP", "Python", "Flask", "Prisma", "MongoDB", "MySQL", "SQLite"] },
+  { group: "AI / LLM", items: ["LangChain", "LangGraph", "Pydantic", "Structured outputs", "Chatbots with memory", "Streaming"] },
 ];
 
 export type Badge = { name: string; issuer: string; date: string; url: string; img: string; skills: string[] };

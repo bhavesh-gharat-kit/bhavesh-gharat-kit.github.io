@@ -41,6 +41,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <main className="mx-auto max-w-5xl px-4 pb-20 pt-28">
         <div className="flex flex-wrap items-center gap-2">
           <span className="chip">{c.kind}</span>
+          {c.inDevelopment && <span className="chip border-warn/40 text-warn">In development</span>}
           <span className="chip">Solo project</span>
         </div>
         <h1 className="mt-3 text-4xl font-bold text-white sm:text-5xl">{c.name}</h1>
@@ -71,7 +72,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             ))}
           </div>
         )}
-        {c.privateNote && <p className="mt-4 text-sm text-slate-500">{c.privateNote}</p>}
+        {c.privateNote && <p className={`mt-4 text-sm ${c.inDevelopment ? "rounded-lg border border-warn/30 bg-warn/5 p-3 text-slate-300" : "text-slate-500"}`}>{c.privateNote}</p>}
 
         <Block kicker="01 / the problem" title="What it solves and for whom">
           <div className="mt-4 max-w-3xl space-y-4 leading-relaxed text-slate-400">{c.problem.map((p) => <p key={p}>{p}</p>)}</div>
@@ -91,7 +92,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           {c.rules?.map((r) => <RuleBox key={r.title} rule={r} />)}
         </Block>
 
-        <Block kicker="04 / features" title="What I built">
+        <Block kicker="04 / features" title={c.inDevelopment ? "What it will do" : "What I built"}>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {c.features.map((f) => (
               <div key={f.title} className="card flex gap-3 p-4">
@@ -109,7 +110,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <LayerDiagram layers={c.architecture} />
         </Block>
 
-        <Block kicker="06 / security" title="How it is protected">
+        <Block kicker="06 / security" title={c.inDevelopment ? "Design principles" : "How it is protected"}>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {c.security.map((s) => (
               <div key={s.title} className="card p-4">
@@ -120,7 +121,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </div>
         </Block>
 
-        <Block kicker="07 / challenges" title="What was hard">
+        <Block kicker="07 / challenges" title={c.inDevelopment ? "What I am working through" : "What was hard"}>
           <div className="mt-6 space-y-3">
             {c.challenges.map((h) => (
               <div key={h.title} className="card p-4">
