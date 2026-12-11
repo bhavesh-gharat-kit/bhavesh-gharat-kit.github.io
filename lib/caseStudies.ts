@@ -1,5 +1,6 @@
 import { moreCaseStudies } from "./caseStudiesMore";
 import { agentCaseStudies } from "./caseStudiesAgent";
+import { inviteFlowCaseStudies } from "./caseStudiesInviteFlow";
 
 export type Role = { name: string; tag: string; icon: string; can: string[] };
 export type Step = { actor: string; icon: string; title: string; desc: string };
@@ -273,6 +274,6 @@ const baseCaseStudies: CaseStudy[] = [
   },
 ];
 
-export const caseStudies: CaseStudy[] = [...agentCaseStudies, ...baseCaseStudies, ...moreCaseStudies];
+export const caseStudies: CaseStudy[] = [...agentCaseStudies, ...inviteFlowCaseStudies, ...baseCaseStudies, ...moreCaseStudies];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
